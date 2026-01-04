@@ -163,6 +163,8 @@ HX711 Board
       +-----------+
 ```
 
+If you want more accurate measurements, you have to use metal-film resistors for the fixed reference resistors. Cheap-o resistors are fine for current limiters, but they have too much thermal drift to use as references in the base of a kettle. I used [Vishay Dale CMF551K0000BEEB 1 kOhm resistors](https://www.digikey.com/en/products/detail/vishay-dale/CMF551K0000BEEB/2197099).
+
 There is enough space in the base that you can tuck all the wires and the two PCBs of the feather and HX711 neatly inside.
 ![Bottom of Daughter Board|690x285](images/ikettle_strain_.jpg)
 
@@ -182,10 +184,10 @@ logger:
 ```plaintext
     ##################################################
     # These are my values: yours will be different!  #
-    # No Kettle: -522425 / -520781                   #
-    # Empty Kettle: -434452 / -436118                #
-    # 1 L of water in Kettle: -356995 / -358771      #
-    # Full Kettle: -295012 /  -296228                #
+    # No Kettle: 20076                               #
+    # Empty Kettle: 107690                           #
+    # 1 L of water in Kettle: 193708                 #
+    # Full Kettle:  282400                           #
     ##################################################
 ```
 
@@ -196,9 +198,9 @@ logger:
       # CALIBRATION (Based on your averages)
       # Maps raw weight directly to Percentage (0.0 - 100.0)
       - calibrate_linear:
-          - -435300 -> 0.0 # Point 1: Empty
-          - -357900 -> 1.0 # Point 2: 1.0 Liter
-          - -295600 -> 1.8 # Point 3: 1.8 Liters (Full)
+          - 107690 -> 0.0 # Point 1: Empty
+          - 193700 -> 1.0 # Point 2: 1.0 Liter
+          - 282400 -> 1.8 # Point 3: 1.8 Liters (Full)
 ```
 
 4. Un-comment the `hx711: INFO` line to supress the raw output
