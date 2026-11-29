@@ -1,3 +1,23 @@
+# Smarter iKettle v3 (`SMKET01`) — Upgraded ESPHome Firmware & Mod
+
+This fork builds upon the original ESPHome Electric Imp replacement by adding expanded cooking modes, richer Home Assistant entities, tighter hardware safety guardrails, and an optional drop-in **ESP32-C3** build.
+
+### Planned Upgrades in This Fork
+- **New Heating Modes:** Adding precision **Sous Vide** mode (tight hysteresis + extended timer) alongside improved **Keep Warm** and custom temperature presets.
+- **Polished Home Assistant Integration:** Upgraded entity names, proper `device_class` definitions, `min`/`max` bounds, clean MDI icons, and optional RGB/piezo status feedback.
+- **Hardened Safety & Reliability:** Anti-chatter relay protection, hardware pulldowns, `ALWAYS_OFF` boot states, thermistor fault cutoffs, and HX711 kettle-presence interlocks.
+- **Easier Setup & Maintenance:** Improv Wi-Fi onboarding and GitHub Releases OTA updates.
+
+👉 **See [`Plans.md`](Plans.md) for the full feature roadmap, safety audit checklist, and ESP32-C3 pinout.**
+
+---
+
+
+
+
+
+
+
 I have a Smarter iKettle v3 and I really like the features and aesthetics, but since they stopped paying the bills Electric Imp has soft-bricked the kettles by blocking them from accessing their cloud infrastructure. Below is a description of how I replaced the Electric Imp controller with an ESP32 board. I wired everything by jamming the pins of jumper wires into the existing connectors, so it is completely non-destructive and reversible sans four small solder points.
 
 > Disclaimer: This project involves mains electricity (120V/240V). Modifying heating appliances carries risks of fire or electrocution. This software includes safety watchdogs, but use this code and hardware modification entirely at your own risk.
